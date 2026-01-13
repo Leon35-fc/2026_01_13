@@ -27,12 +27,12 @@ public class es1 {
                 System.out.println("Inserisci una parola. [" + (i +1) + "/" + num + "]" );
                 String parola = scn.nextLine();
 
-                pDistinte.add(parola);
-                if(!pDuplicate.add(parola)){
-                    pDistinte.add(parola);
+                if(!pDistinte.add(parola)){
+                    pDuplicate.add(parola);
                 }
             }
                 System.out.println(pDistinte);
+                System.out.println("Le parole distinte sono: " + pDistinte.toArray().length);
                 System.out.println(pDuplicate);
 
     }
