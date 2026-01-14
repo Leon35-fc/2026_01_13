@@ -32,26 +32,27 @@ public class es2 {
 
     public static List<Integer> ReverseNumbList(List<Integer> intList) {
 
-        List<Integer> reverseList = new ArrayList<>();
+        List<Integer> reverseList = new ArrayList<>(intList);
 //        Collections.reverse(reverseList);
+
+
         System.out.println(intList + "" + reverseList);
 
-        // Ottieni l'revIterator
-        Iterator<Integer> iterator = intList.iterator();
-
-        // Creo una nuova lista ed aggiungo gli elementi della lista originale
-        while (iterator.hasNext()) {
-            int elemento = iterator.next();
-            reverseList.add(elemento);
-        }
-
         Collections.reverse(reverseList);
-        Iterator<Integer> revIterator = reverseList.iterator();
 
-        while (revIterator.hasNext()) {
-            int elemento = revIterator.next();
-            intList.add(elemento);
-            System.out.println(elemento);
+
+        List<Integer> sumList = new ArrayList<>(intList);
+
+        sumList.addAll(reverseList);
+        System.out.println("sumList" + sumList);
+
+        
+        Iterator<Integer> sumIterator = sumList.iterator();
+        int listSize = sumList.size() - 1;
+        while (sumIterator.hasNext()) {
+            int elemento = sumIterator.next();
+
+            System.out.println(sumList.indexOf(elemento) + "---" + elemento);
         }
 
         System.out.println(intList + " fatto!");
@@ -70,9 +71,10 @@ public class es2 {
 
             if (evenOdd && index % 2 == 0) {
                 pariDispariList.add((Integer) intList.get(index));
-                System.out.println("index: " + index + "element: " + elemento);
-            } else {
+                System.out.println("index: " + index + "\nelement: " + elemento);
+            } else if (!evenOdd && index % 2 == 1) {
                 pariDispariList.add((Integer) intList.get(index));
+                System.out.println("index: " + index + "\nelement: " + elemento);
             }
             System.out.println(elemento);
         }
